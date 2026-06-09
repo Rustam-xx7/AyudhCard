@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ayudh's Upanayanam | Invitation</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&amp;family=Hanken+Grotesk:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-primary": "#aecdc9",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed-dim": "#aecdc9",
+                        "secondary-fixed-dim": "#d4c696",
+                        "on-surface-variant": "#414847",
+                        "surface-bright": "#fff8f3",
+                        "on-primary": "#ffffff",
+                        "surface-container-low": "#fff2e3",
+                        "secondary-container": "#f1e2b0",
+                        "surface-dim": "#e5d8ca",
+                        "surface-container": "#f9ecdd",
+                        "on-background": "#211b12",
+                        "background": "#fff8f3",
+                        "on-secondary-fixed": "#221b00",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#476461",
+                        "outline": "#717877",
+                        "on-secondary-container": "#6f643c",
+                        "inverse-on-surface": "#fcefe0",
+                        "on-tertiary-fixed": "#002019",
+                        "primary-fixed": "#cae9e5",
+                        "error": "#ba1a1a",
+                        "on-surface": "#211b12",
+                        "on-error": "#ffffff",
+                        "inverse-surface": "#362f26",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed": "#b7eedb",
+                        "surface-variant": "#ede1d2",
+                        "primary": "#052322",
+                        "on-primary-fixed-variant": "#304c49",
+                        "on-secondary-fixed-variant": "#504621",
+                        "secondary": "#685e37",
+                        "secondary-fixed": "#f1e2b0",
+                        "surface": "#fff8f3",
+                        "on-tertiary-container": "#72a796",
+                        "outline-variant": "#c1c8c6",
+                        "tertiary": "#00241c",
+                        "on-primary-container": "#85a3a0",
+                        "primary-container": "#1d3937",
+                        "surface-container-highest": "#ede1d2",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#9bd2bf",
+                        "surface-container-high": "#f3e6d8",
+                        "on-primary-fixed": "#02201e",
+                        "on-tertiary-fixed-variant": "#184f41",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-container": "#003c2f"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "stack-md": "1.5rem",
+                        "gutter-grid": "1.5rem",
+                        "margin-page": "2rem",
+                        "stack-sm": "0.75rem",
+                        "stack-lg": "3rem"
+                    },
+                    "fontFamily": {
+                        "headline-xl": ["Playfair Display"],
+                        "headline-lg": ["Playfair Display"],
+                        "headline-lg-mobile": ["Playfair Display"],
+                        "body-md": ["Hanken Grotesk"],
+                        "label-sm": ["Hanken Grotesk"]
+                    },
+                    "fontSize": {
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        #loader {
+            transition: transform 1s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+
+        .envelope-flap {
+            clip-path: polygon(0 0, 50% 50%, 100% 0);
+            transition: transform 0.8s ease-in-out;
+        }
+
+        #leaf-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 40;
+            overflow: hidden;
+        }
+
+        .leaf-particle {
+            position: absolute;
+            width: 12px;
+            height: 18px;
+            background-color: #1d3937;
+            opacity: 0.3;
+            border-radius: 2px 10px;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-20px) translateX(0) rotate(0deg);
+            }
+            100% {
+                transform: translateY(105vh) translateX(100px) rotate(360deg);
+            }
+        }
+
+        .peacock-frame {
+            mask-image: radial-gradient(circle, black 60%, transparent 100%);
+        }
+    </style>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface selection:bg-secondary-container">
+<div id="leaf-container"></div>
+<!-- Loading Screen (Envelope Animation) -->
+<div class="fixed inset-0 z-[100] flex items-center justify-center bg-primary-container overflow-hidden" id="loader">
+<div class="relative w-64 h-48 bg-primary rounded-lg shadow-2xl cursor-pointer group" id="envelope-wrapper">
+<!-- Envelope Body -->
+<div class="absolute inset-0 bg-primary-container border-2 border-secondary/20 rounded-lg"></div>
+<!-- Flap -->
+<div class="absolute top-0 left-0 w-full h-full bg-primary origin-top transition-transform duration-700 ease-in-out envelope-flap z-20 border-b border-secondary/10" id="flap"></div>
+<!-- Letter Inside -->
+<div class="absolute top-4 left-4 right-4 bottom-4 bg-surface-bright shadow-inner flex flex-col items-center justify-center p-4">
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-primary italic">Ayudh</span>
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest mt-2">Opening Soon...</span>
+</div>
+<!-- Instructions -->
+<div class="absolute -bottom-12 left-0 w-full text-center text-surface-container-lowest font-label-sm animate-pulse">
+                Click to open invitation
+            </div>
+</div>
+</div>
+<!-- Navigation Shell -->
+<header class="fixed top-0 left-0 right-0 z-50 flex justify-between items-center px-margin-page py-stack-sm w-full bg-transparent">
+<div class="font-headline-lg-mobile text-headline-lg-mobile text-secondary italic">Ayudh's Upanayanam</div>
+<button class="material-symbols-outlined text-secondary text-headline-lg">menu</button>
+</header>
+<!-- Content Canvas -->
+<main class="relative max-w-[800px] mx-auto min-h-screen pt-24 pb-stack-lg overflow-hidden">
+<!-- Hero Section: Elaborate Peacock & Decoration -->
+<section class="relative px-margin-page mb-stack-lg text-center">
+<!-- Central Decorative Frame inspired by IMAGE_5 -->
+<div class="relative inline-block mx-auto mt-stack-md group">
+<div class="relative z-10 w-[300px] h-[400px] md:w-[350px] md:h-[480px] overflow-hidden rounded-[2rem] border-4 border-secondary/20 bg-surface-container-low shadow-2xl">
+<!-- Traditional Architecture Backdrop -->
+<div class="absolute inset-0 opacity-20 mix-blend-multiply">
+<img alt="Architectural motifs" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbQDEm8Q4o1j78lhWrcvw1bDZmvnUiw4sNE72hc3YLPKWK9juh2mi9BSrwNvAUwHubhzrjHV-iw7zsfo9sCuUrZpDsmUhkZwMw05YekdwoX84uMzlVuncRzYpRHhGL8eZocyYkFKIfjJ-MhReOvHU40BsFvAcKdztHSoBSfdTkcNEE-FWlbRmAqHwc2b6pDndWGpGydCojV3P32VnOm01cpOFy6rHtzSAFHgEDaPaQENlB1IqLk1UbUwuZZc9q9JXoEHXcKPnqtl9Y"/>
+</div>
+<!-- The Peacock -->
+<div class="absolute bottom-0 right-0 w-[120%] h-auto transform translate-x-1/4 translate-y-1/4 transition-transform duration-1000 group-hover:scale-110">
+<img alt="Elaborate Peacock Decoration" class="w-full h-auto drop-shadow-2xl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbQDEm8Q4o1j78lhWrcvw1bDZmvnUiw4sNE72hc3YLPKWK9juh2mi9BSrwNvAUwHubhzrjHV-iw7zsfo9sCuUrZpDsmUhkZwMw05YekdwoX84uMzlVuncRzYpRHhGL8eZocyYkFKIfjJ-MhReOvHU40BsFvAcKdztHSoBSfdTkcNEE-FWlbRmAqHwc2b6pDndWGpGydCojV3P32VnOm01cpOFy6rHtzSAFHgEDaPaQENlB1IqLk1UbUwuZZc9q9JXoEHXcKPnqtl9Y"/>
+</div>
+<!-- Floral Garland Overlays -->
+<div class="absolute top-0 left-0 right-0 h-1/3 bg-gradient-to-b from-primary/10 to-transparent pointer-events-none"></div>
+</div>
+<!-- Outer Decorative Frame -->
+<div class="absolute -inset-4 border border-secondary/10 rounded-[2.5rem] -z-10"></div>
+<div class="absolute -inset-2 border-2 border-secondary/20 rounded-[2.2rem] -z-10"></div>
+</div>
+<div class="mt-12">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-[0.3em]">With the blessings of Almighty</p>
+<h1 class="mt-4 font-headline-xl text-headline-xl text-primary">Ayudh Chakraborty</h1>
+<div class="mt-2 flex items-center justify-center gap-4">
+<div class="h-px w-8 bg-secondary/30"></div>
+<span class="font-label-sm text-label-sm text-secondary italic">Upanayanam Ceremony</span>
+<div class="h-px w-8 bg-secondary/30"></div>
+</div>
+</div>
+</section>
+<!-- Main Invitation Section: Ceremony Details -->
+<section class="relative px-margin-page mb-stack-lg bg-surface-container-low/50 py-stack-lg rounded-xl border-x border-secondary/5">
+<!-- Banana Trees Decoration -->
+<div class="absolute left-0 bottom-0 -translate-x-1/2 md:-translate-x-2/3 pointer-events-none opacity-40 mix-blend-multiply w-32 md:w-48">
+<img alt="Banana Tree" class="w-full h-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwzny4my37rKNab9SJzNAgfVOcUKzcs6-ZlPzrRIyu-SPbn4he1q-MT0-n-8Z0Xn-v--CKvhaMgIEFMdVRzAZi1toSSblb0saByKWo4K5BZglVTAEkCeGY2OV8g8VN_vnObWF0t71eXB8J9OteXI1m9hmg1ZETTXFZvQsmEVRtOWUbYVMce_agP3EZGkCOxW2iDiASmyAO5hQgM_Ig78-0QSYXn7nQ3XYYuIFhNuXqjoJNYKK3wuFIgbrmlmgX89nn01F9iZwI-Jl9"/>
+</div>
+<div class="absolute right-0 bottom-0 translate-x-1/2 md:translate-x-2/3 pointer-events-none opacity-40 mix-blend-multiply w-32 md:w-48 transform scale-x-[-1]">
+<img alt="Banana Tree" class="w-full h-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcBd4ruHOf1F1zytk-PokBh3RjqQ1I3b0zdn3vxVGjiFnXXj6O4NRpIafqqPMbZmyqQqKNd81cFGeuYSPiU6TTavbSGYzMmr3U-KQknYRz1lFYiV1YnuY6iWevcI0OsM5lQ20aQRwStdAnmP1wAlXa47YvqggO8nOMJ5B77K0h5QTYCOeZcXKkyEI-2EZJsQCXmt3JhoGJkt_o_OSU815IAIdIablvRF-D2nvlJ3UvbmlTV4KmZCi8H6S9z7NQLYxSGlr3mz6UHqDY"/>
+</div>
+<div class="relative z-10 text-center max-w-lg mx-auto">
+<p class="font-body-md text-body-md text-on-surface-variant">
+                    We joyfully invite you to celebrate the sacred thread ceremony of our beloved son
+                </p>
+<h2 class="mt-stack-md font-headline-lg text-headline-lg text-secondary">
+                    Ayudh Chakraborty
+                </h2>
+<div class="mt-stack-md grid grid-cols-2 gap-stack-md border-y border-secondary/10 py-stack-md">
+<div>
+<p class="font-label-sm text-label-sm text-secondary uppercase mb-1">Date</p>
+<p class="font-body-md text-body-md font-semibold text-on-surface">Friday, 19th June</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Year 2026</p>
+</div>
+<div>
+<p class="font-label-sm text-label-sm text-secondary uppercase mb-1">Time</p>
+<p class="font-body-md text-body-md font-semibold text-on-surface">10:00 AM onwards</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Brahmapadesha</p>
+</div>
+</div>
+<div class="mt-stack-md">
+<p class="font-body-md text-body-md italic text-on-surface-variant">
+                        "Lead me from the unreal to the real, from darkness to light, from death to immortality."
+                    </p>
+</div>
+</div>
+</section>
+<!-- Gallery Section -->
+<section class="px-margin-page mb-stack-lg">
+<h3 class="font-headline-lg text-headline-lg text-primary text-center mb-stack-md">Sacred Moments</h3>
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-4">
+<div class="rounded-xl overflow-hidden shadow-lg border border-secondary/5">
+<img alt="Upanayanam Moments" class="w-full h-auto object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbQDEm8Q4o1j78lhWrcvw1bDZmvnUiw4sNE72hc3YLPKWK9juh2mi9BSrwNvAUwHubhzrjHV-iw7zsfo9sCuUrZpDsmUhkZwMw05YekdwoX84uMzlVuncRzYpRHhGL8eZocyYkFKIfjJ-MhReOvHU40BsFvAcKdztHSoBSfdTkcNEE-FWlbRmAqHwc2b6pDndWGpGydCojV3P32VnOm01cpOFy6rHtzSAFHgEDaPaQENlB1IqLk1UbUwuZZc9q9JXoEHXcKPnqtl9Y"/>
+</div>
+<div class="rounded-xl overflow-hidden shadow-lg border border-secondary/5">
+<img alt="Upanayanam Moments" class="w-full h-auto object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-e0WY9j1fPMj39WCwQGpfSl5skMwwqty2qNKZ9Kflm16_ihN3qXhei-EVOnjE-J7NOeQZxKuIlQ59YafimP7gZW43bSJA4k5oybtW_poMXFLSK9TjJruIxeImywdfrWuJagP-RpomVLH4pWm6-bD9Fkno-7YTYDr-FsS_yEMP5p737skSapeAymntJINkPzX12Nctd7rHRMAlNqgYPkDzjUn2vp-TSoP_AJHvNhAN48e_gQzEt4i1G0KfXM3T5PHhxlEeZGb9eUTM"/>
+</div>
+</div>
+<div class="space-y-4 pt-8">
+<div class="rounded-xl overflow-hidden shadow-lg border border-secondary/5">
+<img alt="Upanayanam Moments" class="w-full h-auto object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXbt-pZ9jY_ixYzDeCxAirn_32ZxbdENNuE76nccmYawhPE66Ds6b-up42oV6VqqueX4-8EL95kG5dWVnyxOpcwHJOmPBTrV21qdaHgE5d99ev5H0wZ0SQVqnSMyJEx2wWr6nmd3_SrF1C4ktQGp0123xUy8PzgDemZJY7DylZV1QNBGqM6eEZpxCPzHYHONGScV1f7WkiNlKBZscPQ6cL4HQzUaD2hrjkFTL5MnPe46Deby4vR7kX3nwC7xbF5kBUECGElissg1pC"/>
+</div>
+<div class="rounded-xl overflow-hidden shadow-lg border border-secondary/5">
+<img alt="Upanayanam Moments" class="w-full h-auto object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZ16vdpLJMF3lW8f-Yz0EWuz9tHPvoLwepaagBF0g3Ixm1f1j_mcyvPX3xlJVS_V26mqSEV8PBlM7CWv8YXubG0hSC1iC5B-JJvqUc19tXx4NgWWB_T5C-k-j5_NcIGlOZ5ldjowL4-6W2c8DNiToGmWU4AKn7aWZG9rufbyPQWupyKJt_bV2HCNgwBHFQerToYUettPsKjiZWj8eWh4SY31ZSGNHjuKcoX2E-OxFgUEQjKWlTfXYgdSXifxDx33NpWwRU9fRM3Czi"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Location Section -->
+<section class="px-margin-page mb-stack-lg">
+<div class="bg-surface-container p-stack-md rounded-xl border border-secondary/10 text-center">
+<span class="material-symbols-outlined text-secondary text-4xl mb-4">location_on</span>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-primary mb-2">The Venue</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md mx-auto mb-stack-md">
+                    Our Residence<br/>
+                    123, Lotus Avenue, Thiruvanmiyur,<br/>
+                    Chennai - 600041, Tamil Nadu
+                </p>
+<a class="inline-flex items-center gap-2 px-8 py-3 bg-primary text-secondary-fixed font-headline-lg-mobile text-[16px] rounded-full hover:bg-primary/90 transition-all active:scale-95 shadow-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">map</span>
+                    View on Map
+                </a>
+</div>
+</section>
+<!-- Footer -->
+<footer class="flex flex-col items-center gap-stack-md py-stack-lg w-full bg-surface-container-lowest border-t border-secondary/5 mt-stack-lg">
+<div class="text-primary font-headline-xl">Chakraborty</div>
+<div class="flex gap-stack-md">
+<a class="text-on-surface-variant font-label-sm text-label-sm hover:text-secondary transition-colors" href="#">Venue</a>
+<a class="text-on-surface-variant font-label-sm text-label-sm hover:text-secondary transition-colors" href="#">Gallery</a>
+</div>
+<p class="text-on-surface-variant font-label-sm text-label-sm opacity-60">
+                © 2026 Chakraborty Family. All Rights Reserved.
+            </p>
+</footer>
+</main>
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const loader = document.getElementById('loader');
+            const envelope = document.getElementById('envelope-wrapper');
+            const flap = document.getElementById('flap');
+            const leafContainer = document.getElementById('leaf-container');
+
+            // Opening animation logic
+            envelope.addEventListener('click', () => {
+                flap.style.transform = 'rotateX(180deg)';
+                setTimeout(() => {
+                    loader.style.transform = 'translateY(-100%)';
+                }, 800);
+            });
+
+            // Falling Leaves Script
+            function createLeaf() {
+                const leaf = document.createElement('div');
+                leaf.className = 'leaf-particle';
+                
+                const startX = Math.random() * window.innerWidth;
+                const duration = 5 + Math.random() * 10;
+                const size = 8 + Math.random() * 10;
+                const opacity = 0.2 + Math.random() * 0.3;
+                
+                leaf.style.left = `${startX}px`;
+                leaf.style.width = `${size}px`;
+                leaf.style.height = `${size * 1.5}px`;
+                leaf.style.opacity = opacity;
+                leaf.style.animationDuration = `${duration}s`;
+                
+                leafContainer.appendChild(leaf);
+                
+                setTimeout(() => {
+                    leaf.remove();
+                }, duration * 1000);
+            }
+
+            // Start particle system
+            setInterval(createLeaf, 300);
+        });
+    </script>
+</body></html>

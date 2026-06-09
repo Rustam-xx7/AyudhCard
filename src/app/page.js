@@ -246,13 +246,6 @@ export default function Home() {
                     className="w-full h-full object-contain mix-blend-multiply opacity-40 rotate-90"
                   />
                 </div>
-                <div className="absolute top-0 right-0 w-12 h-12 pointer-events-none">
-                  <img
-                    src="/flowerdrop2.png"
-                    alt="Decal"
-                    className="w-full h-full object-contain mix-blend-multiply opacity-40 -rotate-90"
-                  />
-                </div>
 
                 <span className="material-symbols-outlined text-[#685e37] text-4xl mb-3">
                   location_on
